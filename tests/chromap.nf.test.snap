@@ -127,7 +127,7 @@
                     "subread": "2.0.1"
                 },
                 "TRIMGALORE": {
-                    "trimgalore": "2.1.0"
+                    "trimgalore": "2.7.0"
                 },
                 "TSS_EXTRACT": {
                     "sed": 4.7
