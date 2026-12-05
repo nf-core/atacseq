@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Enhancements & fixes
 
-- [[#NNN]](https://github.com/nf-core/atacseq/pull/NNN) - Update Trim Galore! to 2.7.0, which now trims 3' poly-G tails from R2 of two-colour paired-end data, and give it 12 CPUs and 4 GB of memory.
+- [[#479]](https://github.com/nf-core/atacseq/pull/479) - Update Trim Galore! to 2.7.0, which now trims 3' poly-G tails from R2 of two-colour paired-end data, and give it 12 CPUs and 4 GB of memory.
 - [[#466]](https://github.com/nf-core/atacseq/pull/466) - Run the `test_controls` profile in `tests/controls.nf.test` and set `with_control = true` in it, so CI exercises `--with_control`.
 - [[#448]](https://github.com/nf-core/atacseq/pull/448) - Update nf-core modules and subworkflows to their latest versions and reconcile the resulting call-signature changes.
 - [[#448]](https://github.com/nf-core/atacseq/pull/448) - Add read groups to Chromap alignments, which Picard 3.4.0 `MarkDuplicates` now requires.
