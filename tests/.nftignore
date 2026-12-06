@@ -21,11 +21,13 @@ pipeline_info/*.{html,json,txt,yml}
 **/multiqc_data/*picard_deduplication.txt
 **/multiqc_data/picard*_insert_size_*.txt
 **/multiqc_data/picard*_quality_*.txt
+**/multiqc_data/*MeanQualityByCycle_histogram*.txt
 **/multiqc_picard*.txt
 **/multiqc_mrep_picard*.txt
 **/multiqc_samtools*.txt
 **/multiqc_data/samtools-flagstat-*table.txt
 **/multiqc_data/samtools-stats-dp.txt
+**/multiqc_data/deeptools_plot_profile_*.txt
 **/multiqc_data/read_distribution_profile.txt
 **/multiqc_data/multiqc_software_versions.txt
 multiqc/multiqc_plots/{svg,pdf,png}/*.{svg,pdf,png}
