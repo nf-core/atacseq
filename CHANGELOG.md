@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Enhancements & fixes
 
+- [[#480]](https://github.com/nf-core/atacseq/pull/480) - Update MultiQC to 1.35.
+- [[#480]](https://github.com/nf-core/atacseq/pull/480) - Fix `--multiqc_config` and `--multiqc_logo`, which never reached MultiQC.
 - [[#479]](https://github.com/nf-core/atacseq/pull/479) - Update Trim Galore! to 2.7.0, which now trims 3' poly-G tails from R2 of two-colour paired-end data, and give it 12 CPUs and 4 GB of memory.
 - [[#479]](https://github.com/nf-core/atacseq/pull/479) - Publish Trim Galore!'s JSON trimming report in `trimgalore/logs/`.
 - [[#466]](https://github.com/nf-core/atacseq/pull/466) - Run the `test_controls` profile in `tests/controls.nf.test` and set `with_control = true` in it, so CI exercises `--with_control`.
@@ -61,6 +63,7 @@ Note, since the pipeline is now using Nextflow DSL2, each process will be run wi
 | `gffread`               | 0.12.1      | 0.12.7      |
 | `macs2`                 | 2.2.7.1     |             |
 | `macs3`                 |             | 3.0.4       |
+| `multiqc`               | 1.13        | 1.35        |
 | `picard`                | 3.0.0       | 3.4.0       |
 | `preseq`                | 3.1.2       | 3.2.0       |
 | `samtools`              | 1.17        | 1.24        |
