@@ -7,19 +7,27 @@ pipeline_info/*.{html,json,txt,yml}
 
 # === MULTIQC OUTPUTS ===
 # MultiQC files contain timestamps, system paths, and run-specific data
-multiqc/multiqc_data/fastqc_top_overrepresented_sequences_table.txt
-multiqc/multiqc_data/BETA-multiqc.parquet
+**/multiqc_data/fastqc*_top_overrepresented_sequences_table.txt
+**/multiqc_data/multiqc.parquet
+**/multiqc_data/llms-full.txt
 **/multiqc.log
 **/multiqc_data.json
 **/multiqc_report.html
-**/multiqc_*_deseq2_pca_1-plot.txt
+**/multiqc_*_deseq2_pca_1.txt
+**/multiqc_*_deseq2_clustering_1.txt
 **/multiqc_sources.txt
-**/mqc_picard_quality_*.txt
-**/mqc_picard_*.txt
+**/multiqc_data/picard*_alignment_*.txt
+**/multiqc_data/picard*_base_distribution_by_cycle__*.txt
+**/multiqc_data/*picard_deduplication.txt
+**/multiqc_data/picard*_insert_size_*.txt
+**/multiqc_data/picard*_quality_*.txt
 **/multiqc_picard*.txt
+**/multiqc_mrep_picard*.txt
 **/multiqc_samtools*.txt
-**/mqc_read_distribution_profile_1.txt
-multiqc/multiqc_data/multiqc_software_versions.txt
+**/multiqc_data/samtools-flagstat-*table.txt
+**/multiqc_data/samtools-stats-dp.txt
+**/multiqc_data/read_distribution_profile.txt
+**/multiqc_data/multiqc_software_versions.txt
 multiqc/multiqc_plots/{svg,pdf,png}/*.{svg,pdf,png}
 
 # === QC TOOL OUTPUTS ===
@@ -85,8 +93,6 @@ fastqc/*_fastqc.{html,zip}
 **/read_distribution_profile.yaml
 **/deeptools_fingerprint_plot.yaml
 **/deeptools_plot_fingerprint_counts_mlib_deeptools.yaml
-**/multiqc_mlib_deseq2_clustering_1-plot.yaml
-**/multiqc_mrep_deseq2_clustering_1-plot.yaml
 
 # === CHIP-SEQ SPECIFIC OUTPUTS ===
 # PhantomPeakQualTools outputs (contain variable correlation data)
