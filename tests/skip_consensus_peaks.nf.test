@@ -10,6 +10,8 @@ nextflow_pipeline {
             params {
                 outdir = "$outputDir"
                 skip_consensus_peaks = true
+                multiqc_config = "${projectDir}/tests/multiqc/multiqc_config.yml"
+                multiqc_logo = "${projectDir}/assets/nf-core-atacseq_logo_light.png"
             }
         }
 
@@ -18,8 +20,14 @@ nextflow_pipeline {
             def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
             // stable_path: All files in ${params.outdir}/ with stable content
             def stable_path = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            def multiqc_report = path("$outputDir/multiqc/broad_peak/multiqc_report.html")
             assertAll(
                 { assert workflow.success },
+                // --multiqc_config is loaded after the pipeline config, and --multiqc_logo is shown
+                { assert multiqc_report.getText('UTF-8').contains('nf-test: user MultiQC config') },
+                { assert !multiqc_report.getText('UTF-8').contains('For information about how to interpret these results') },
+                { assert multiqc_report.getText('UTF-8').contains('MERGED LIB: Picard (filtered)') },
+                { assert multiqc_report.getText('UTF-8').contains('class="custom_logo') },
                 { assert snapshot(
                     // Number of successful tasks
                     workflow.trace.succeeded().size(),
