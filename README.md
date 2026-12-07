@@ -32,7 +32,7 @@ On release, automated continuous integration tests run the pipeline on a full-si
 ![nf-core/atacseq metro map](docs/images/nf-core-atacseq_metro_map_grey.png)
 
 1. Raw read QC ([`FastQC`](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/))
-2. Adapter trimming ([`Trim Galore!`](https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/))
+2. Adapter trimming ([`Trim Galore!`](https://www.trimgalore.com/))
 3. Choice of multiple aligners
    1.([`BWA`](https://sourceforge.net/projects/bio-bwa/files/))
    2.([`Chromap`](https://github.com/haowenz/chromap)). **For paired-end reads only working until mapping steps, see [here](https://github.com/nf-core/chipseq/issues/291)**
