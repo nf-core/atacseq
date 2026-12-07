@@ -11,7 +11,7 @@ nextflow_pipeline {
                 outdir = "$outputDir"
                 skip_consensus_peaks = true
                 multiqc_config = "${projectDir}/tests/multiqc/multiqc_config.yml"
-                multiqc_logo = "${projectDir}/assets/nf-core-atacseq_logo_light.png"
+                multiqc_logo = "${projectDir}/tests/multiqc/logo(1).png"
             }
         }
 
@@ -28,6 +28,7 @@ nextflow_pipeline {
                 { assert !multiqc_report.getText('UTF-8').contains('For information about how to interpret these results') },
                 { assert multiqc_report.getText('UTF-8').contains('MERGED LIB: Picard (filtered)') },
                 { assert multiqc_report.getText('UTF-8').contains('class="custom_logo') },
+                { assert multiqc_report.getText('UTF-8').contains(path(params.multiqc_logo).bytes.encodeBase64().toString()) },
                 { assert snapshot(
                     // Number of successful tasks
                     workflow.trace.succeeded().size(),

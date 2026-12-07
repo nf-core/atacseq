@@ -69,8 +69,13 @@ process MULTIQC {
     def args         = task.ext.args ?: ''
     def config       = multiqc_config ? "--config ${multiqc_config}" : ''
     def extra_config = extra_multiqc_config ? "--config ${extra_multiqc_config}" : ''
-    def logo         = multiqc_logo ? "--cl-config 'custom_logo: \"${multiqc_logo}\"'" : ''
+    // MultiQC reads the logo through a link with a fixed, quoting-safe name
+    def logo_ext     = multiqc_logo ? multiqc_logo.extension.replaceAll('[^A-Za-z0-9]', '') : ''
+    def logo_name    = "custom_logo.${logo_ext ?: 'png'}"
+    def logo_link    = multiqc_logo && multiqc_logo.name != logo_name ? "ln -s ./${multiqc_logo} ${logo_name}" : ''
+    def logo         = multiqc_logo ? "--cl-config 'custom_logo: \"${logo_name}\"'" : ''
     """
+    ${logo_link}
     multiqc \\
         -f \\
         $args \\
