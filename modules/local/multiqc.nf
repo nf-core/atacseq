@@ -1,16 +1,16 @@
 process MULTIQC {
     label 'process_medium'
 
-    conda 'bioconda::multiqc=1.13'
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/multiqc:1.13--pyhdfd78af_0' :
-        'biocontainers/multiqc:1.13--pyhdfd78af_0' }"
+    conda 'bioconda::multiqc=1.35'
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c8/c8e346f4f6080eadf1253505e6ff09ef004454fc18e8d672006fd7b222cc412e/data'
+        : 'community.wave.seqera.io/library/multiqc:1.35--c17fb751507e9dfc'}"
 
     input:
-    path multiqc_config
-    path multiqc_custom_config
-    path software_versions
-    path workflow_summary
+    path multiqc_files
+    path multiqc_config, stageAs: 'config/pipeline/*'
+    path extra_multiqc_config, stageAs: 'config/extra/*'
+    path multiqc_logo
 
     path ('fastqc/*')
     path ('trimgalore/fastqc/*')
@@ -66,13 +66,17 @@ process MULTIQC {
     task.ext.when == null || task.ext.when
 
     script:
-    def args = task.ext.args ?: ''
-    def custom_config = params.multiqc_config ? "--config $multiqc_custom_config" : ''
+    def args         = task.ext.args ?: ''
+    def config       = multiqc_config ? "--config ${multiqc_config}" : ''
+    def extra_config = extra_multiqc_config ? "--config ${extra_multiqc_config}" : ''
+    def logo         = multiqc_logo ? "--cl-config 'custom_logo: \"${multiqc_logo}\"'" : ''
     """
     multiqc \\
         -f \\
         $args \\
-        $custom_config \\
+        $config \\
+        $extra_config \\
+        $logo \\
         .
 
     """
