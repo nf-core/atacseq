@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Enhancements & fixes
 
 - [[#481]](https://github.com/nf-core/atacseq/pull/481) - Pass `--multiqc_logo` to MultiQC, which never used it.
-- [[#479]](https://github.com/nf-core/atacseq/pull/479) - Update Trim Galore! to 2.7.0, which now trims 3' poly-G tails from R2 of two-colour paired-end data, and give it 12 CPUs and 4 GB of memory.
+- [[#479]](https://github.com/nf-core/atacseq/pull/479) - Update Trim Galore! to 2.7.0, which now trims 3' poly-G tails from R2 of two-colour paired-end data.
 - [[#479]](https://github.com/nf-core/atacseq/pull/479) - Publish Trim Galore!'s JSON trimming report in `trimgalore/logs/`.
 - [[#466]](https://github.com/nf-core/atacseq/pull/466) - Run the `test_controls` profile in `tests/controls.nf.test` and set `with_control = true` in it, so CI exercises `--with_control`.
 - [[#448]](https://github.com/nf-core/atacseq/pull/448) - Update nf-core modules and subworkflows to their latest versions and reconcile the resulting call-signature changes.
