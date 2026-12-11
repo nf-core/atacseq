@@ -7,10 +7,10 @@ process MULTIQC {
         'biocontainers/multiqc:1.13--pyhdfd78af_0' }"
 
     input:
-    path multiqc_config
-    path multiqc_custom_config
-    path software_versions
-    path workflow_summary
+    path multiqc_files
+    path multiqc_config, stageAs: 'config/pipeline/*'
+    path extra_multiqc_config, stageAs: 'config/extra/*'
+    path multiqc_logo
 
     path ('fastqc/*')
     path ('trimgalore/fastqc/*')
@@ -66,13 +66,22 @@ process MULTIQC {
     task.ext.when == null || task.ext.when
 
     script:
-    def args = task.ext.args ?: ''
-    def custom_config = params.multiqc_config ? "--config $multiqc_custom_config" : ''
+    def args         = task.ext.args ?: ''
+    def config       = multiqc_config ? "--config ${multiqc_config}" : ''
+    def extra_config = extra_multiqc_config ? "--config ${extra_multiqc_config}" : ''
+    // MultiQC reads the logo through a link with a fixed, quoting-safe name
+    def logo_ext     = multiqc_logo ? multiqc_logo.extension.replaceAll('[^A-Za-z0-9]', '') : ''
+    def logo_name    = "custom_logo.${logo_ext ?: 'png'}"
+    def logo_link    = multiqc_logo && multiqc_logo.name != logo_name ? "ln -s ./${multiqc_logo} ${logo_name}" : ''
+    def logo         = multiqc_logo ? "--cl-config 'custom_logo: \"${logo_name}\"'" : ''
     """
+    ${logo_link}
     multiqc \\
         -f \\
         $args \\
-        $custom_config \\
+        $config \\
+        $extra_config \\
+        $logo \\
         .
 
     """
